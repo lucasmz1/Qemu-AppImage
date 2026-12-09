@@ -38,4 +38,5 @@ find ${GITHUB_WORKSPACE}/arch/root/usr/lib/ -type f  strip {} \;
 REPO="Qemu-AppImage"
 TAG="continuous-universal"
 UPINFO="gh-releases-zsync|$GITHUB_REPOSITORY_OWNER|$REPO|$TAG|*x86_64.AppImage.zsync"
-ARCH=x86_64 ./appimagetool --appimage-extract-and-run -u "$UPINFO" ./arch/
+export ARCH=x86_64 
+./appimagetool --appimage-extract-and-run -u "$UPINFO" ./arch/
