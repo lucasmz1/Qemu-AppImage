@@ -12,11 +12,9 @@ on:
   pull_request:
     branches: [ main ]
     paths-ignore: [ '**/README.md' ]
-
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-# A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -24,32 +22,58 @@ jobs:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
       - uses: actions/checkout@v4
 
+      - name: Build Glycin in Arch Linux and collect libs
+        run: |
+          mkdir -p glycin-libs
+          docker run --rm \
+            -v "${GITHUB_WORKSPACE}:/work" \
+            -w /work \
+            archlinux:latest \
+            bash -lc '
+              set -e
+              chmod a+x ./glycin.sh
+              ./glycin.sh
+
+              # Exemplo: copia bibliotecas geradas/instaladas para /work/glycin-libs
+              # Ajuste os caminhos conforme onde o seu glycin.sh instala ou compila os arquivos
+              find /usr/lib -maxdepth 3 -name "*glycin*" -exec cp -L -v {} /work/glycin-libs/ \; || true
+            '
+
       - name: Make AppImage
         run: |
-          echo $PATH
           chmod a+x qemu-universal.sh
+
+          # Exemplo de como injetar as libs no seu AppDir antes de gerar o AppImage:
+          # mkdir -p AppDir/usr/lib
+          # cp -av glycin-libs/* AppDir/usr/lib/
+
           ./qemu-universal.sh
-          mkdir dist
+          mkdir -p dist
           mv *.AppImage* dist/
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: AppImage
-          path: 'dist/*.AppImage*'
+          path: dist/*.AppImage*
+
+      - name: Upload glycin libs artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: glycin-libs
+          path: glycin-libs/
 
       - name: Upload version artifact
         uses: actions/upload-artifact@v4
         with:
           name: version
-          path: 'dist/version'
+          path: dist/version
 
   release:
     needs: [build]
     permissions:
       contents: write
     runs-on: ubuntu-latest
-
     steps:
       - name: Download AppImage artifact
         uses: actions/download-artifact@v4
