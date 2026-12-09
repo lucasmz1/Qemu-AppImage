@@ -42,11 +42,6 @@ jobs:
       - name: Make AppImage
         run: |
           chmod a+x qemu-universal.sh
-
-          # Exemplo de como injetar as libs no seu AppDir antes de gerar o AppImage:
-          # mkdir -p AppDir/usr/lib
-          # cp -av glycin-libs/* AppDir/usr/lib/
-
           ./qemu-universal.sh
           mkdir -p dist
           mv *.AppImage* dist/
