@@ -19,7 +19,7 @@ cp ${GITHUB_WORKSPACE}/files/qemu.png -t ${GITHUB_WORKSPACE}/arch/
 ln ${GITHUB_WORKSPACE}/arch/qemu.png ${GITHUB_WORKSPACE}/arch/.DirIcon
 cp ${GITHUB_WORKSPACE}/files/qemu.desktop -t ${GITHUB_WORKSPACE}/arch/
 mv ${GITHUB_WORKSPACE}/arch/root.x86_64/ ${GITHUB_WORKSPACE}/arch/root/
-cp -a ${GITHUB_WORKSPACE}/glycin-libs/* ${GITHUB_WORKSPACE}/arch/root/usr/lib/ 
+cp -av glycin-libs/* ${GITHUB_WORKSPACE}/arch/root/usr/lib/ 
 find ${GITHUB_WORKSPACE}/arch/root/usr/bin/ -type f  strip {} +
 find ${GITHUB_WORKSPACE}/arch/root/usr/lib/ -type f  strip {} \;
 REPO="Qemu-AppImage"
