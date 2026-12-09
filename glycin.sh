@@ -22,5 +22,3 @@ cd ..
 mkdir -p "${GITHUB_WORKSPACE:-/work}/glycin-libs"
 install -D -m 755 ./target/release/libglycin_ng.so "${GITHUB_WORKSPACE:-/work}/glycin-libs/libglycin_ng.so"
 install -D -m 755 ./target/release/libglycin_2.so "${GITHUB_WORKSPACE:-/work}/glycin-libs/libglycin-2.so.0"
-install -D -m 644 ./include/glycin_ng.h "${GITHUB_WORKSPACE:-/work}/glycin-libs/include/glycin-ng/glycin_ng.h"
-install -D -m 644 ./glycin-2-header "${GITHUB_WORKSPACE:-/work}/glycin-libs/include/glycin-2/glycin.h"
